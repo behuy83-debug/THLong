@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaleHub - Elite Fashion Store</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --dark: #111111;
+            --text-gray: #777777;
+            --bg-cream: #f6f5f3;
+            --bg-gray: #eeeeee;
+            --border-color: #e5e5e5;
+        }
+
+        body {
+            font-family: 'Jost', sans-serif;
+            color: var(--dark);
+            overflow-x: hidden;
+            font-size: 14px;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--dark);
+            transition: 0.3s;
+        }
+
+        a:hover {
+            color: var(--text-gray);
+        }
+
+        .btn-custom {
+            background-color: #ffffff;
+            color: var(--dark);
+            font-weight: 800;
+            font-size: 12px;
+            letter-spacing: 1px;
+            padding: 14px 35px;
+            text-transform: uppercase;
+            border: none;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-custom:hover {
+            background-color: var(--dark);
+            color: #ffffff;
+        }
+
+        /* --- HEADER --- */
+        .header-main {
+            padding: 20px 45px 15px 45px;
+            border-bottom: 1px solid var(--border-color);
+            background: #fff;
+        }
+
+        .social-icons a {
+            font-size: 14px;
+            margin-right: 18px;
+        }
+
+        .user-icons a {
+            font-size: 18px;
+            margin-left: 22px;
+            position: relative;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -10px;
+            background-color: #f7d971;
+            color: #000;
+            font-size: 10px;
+            font-weight: 700;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-text {
+            font-size: 34px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            margin-bottom: -5px;
+        }
+
+        .logo-subtext {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: #a0a0a0;
+            text-transform: uppercase;
+        }
+
+        .nav-links a {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-right: 30px;
+            text-transform: uppercase;
+        }
+
+        .nav-right a {
+            margin-right: 0;
+            margin-left: 30px;
+        }
+
+        /* --- HERO TRIPLE BANNERS --- */
+        .banner-wrap {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner-wrap img {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+        }
+
+        .banner-overlay {
+            position: absolute;
+            bottom: 40px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+        }
+
+        .banner-overlay h5 {
+            color: #fff;
+            font-size: 20px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .policy-box {
+            text-align: center;
+            padding: 25px 15px;
+        }
+
+        .policy-box h6 {
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+        }
+
+        .policy-box p {
+            font-size: 11px;
+            color: var(--text-gray);
+            margin: 0;
+        }
+
+        /* --- BACKPACKS SECTION --- */
+        .backpack-section {
+            background: linear-gradient(to right, var(--bg-cream) 50%, var(--bg-gray) 50%);
+            position: relative;
+            padding: 50px 0;
+        }
+
+        .backpack-img {
+            height: 500px;
+            object-fit: contain;
+        }
+
+        .backpack-center-text {
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            width: 100%;
+            z-index: 10;
+        }
+
+        .backpack-center-text h2 {
+            font-size: 26px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .backpack-center-text p {
+            font-size: 16px;
+            color: #555;
+        }
+
+        .backpack-buttons {
+            position: absolute;
+            top: 75%;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            padding: 0 15%;
+            z-index: 10;
+        }
+
+        /* --- GOTTA HAVE IT & PRODUCT CARDS --- */
+        .section-title {
+            font-size: 20px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-align: center;
+            margin-bottom: 30px;
+            margin-top: 80px;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 40px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .tabs a {
+            font-size: 12px;
+            font-weight: 700;
+            color: #999;
+        }
+
+        .tabs a.active {
+            color: var(--dark);
+            position: relative;
+        }
+
+        .tabs a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -16px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--dark);
+        }
+
+        .product-card {
+            text-align: left;
+            position: relative;
+            width: 100%;
+        }
+
+        /* ẢNH SẢN PHẨM CHÍNH */
+        .product-card img.main-img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+
+        .product-card img.summer-grid {
+            height: 750px !important;
+        }
+
+        .product-card h6 {
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .product-card .stars {
+            font-size: 10px;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+
+        .product-card .price {
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        /* CHẤM MÀU (SWATCHES) */
+        .color-swatch-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .color-swatch-group img.color-swatch {
+            width: 18px !important;
+            height: 18px !important;
+            border-radius: 50% !important;
+            object-fit: cover !important;
+            border: 1px solid #ccc !important;
+            flex-shrink: 0 !important;
+            padding: 0;
+            margin-left: -10px;
+        }
+
+        .nav-arrow {
+            position: absolute;
+            top: 40%;
+            width: 45px;
+            height: 45px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .nav-arrow.left {
+            left: 15px;
+        }
+
+        .nav-arrow.right {
+            right: 15px;
+        }
+
+        /* --- DENIM COLLECTION --- */
+        .denim-section {
+            background-image: url('public/images/9.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 550px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-top: 60px;
+            position: relative;
+        }
+
+        .denim-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.7);
+        }
+
+        .denim-content {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+        }
+
+        .denim-content h2 {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .denim-content p {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        /* --- LET'S BE FRIENDS --- */
+        .friends-text {
+            text-align: center;
+            margin-top: 80px;
+            margin-bottom: 40px;
+        }
+
+        .friends-text p {
+            font-size: 13px;
+            color: var(--text-gray);
+            margin-bottom: 4px;
+        }
+
+        .friends-text .small-italic {
+            font-size: 11px;
+            margin-top: 15px;
+            display: block;
+        }
+
+        .insta-row {
+            display: flex;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        .insta-row img {
+            width: 25%;
+            height: 350px;
+            object-fit: cover;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--bg-cream);
+            padding: 80px 45px 30px 45px;
+        }
+
+        .footer-title {
+            font-size: 12px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        footer p,
+        footer li a {
+            font-size: 12px;
+            color: var(--text-gray);
+            line-height: 2.2;
+        }
+
+        footer ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .newsletter-form {
+            display: flex;
+            margin-bottom: 30px;
+            margin-top: 20px;
+        }
+
+        .newsletter-form input {
+            border: 1px solid var(--border-color);
+            padding: 12px 15px;
+            font-size: 12px;
+            width: 100%;
+            max-width: 280px;
+            outline: none;
+        }
+
+        .newsletter-form button {
+            background: var(--dark);
+            color: #fff;
+            border: none;
+            padding: 0 25px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .bottom-bar {
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            color: var(--text-gray);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .currency-box {
+            background: transparent;
+            border: 1px solid #ddd;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 11px;
+            margin-left: 10px;
+        }
+
+        .pay-card {
+            background-color: #ffffff;
+            border: 1px solid #e5e5e5;
+            border-radius: 2px;
+            width: 48px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+        }
+
+        .pay-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* =========================================
+           CSS DÀNH RIÊNG CHO ĐIỆN THOẠI (RESPONSIVE)
+           ========================================= */
+        @media (max-width: 768px) {
+            .header-main {
+                padding: 15px 20px;
+            }
+
+            .banner-wrap img {
+                height: 400px;
+            }
+
+            /* Hạ chiều cao ảnh banner */
+            .backpack-img {
+                height: 300px;
+            }
+
+            /* Thu nhỏ balo */
+            .product-card img.main-img {
+                height: 350px;
+            }
+
+            /* Thu nhỏ ảnh quần áo */
+            .product-card img.summer-grid {
+                height: 450px !important;
+            }
+
+            .denim-section {
+                height: 400px;
+            }
+
+            .insta-row img {
+                width: 50%;
+                height: 200px;
+            }
+
+            /* Instagram chia làm 2 cột trên đt */
+            .bottom-bar {
+                flex-direction: column;
+                text-align: center;
+                justify-content: center;
+            }
+
+            /* Bẻ dòng Footer */
+            .logo-text {
+                font-size: 26px;
+            }
+
+            .backpack-center-text h2,
+            .denim-content h2 {
+                font-size: 20px;
+            }
+
+            .tabs {
+                overflow-x: auto;
+                white-space: nowrap;
+                justify-content: flex-start;
+                padding-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header-main sticky-top">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <!-- Nút 3 gạch & Mạng xã hội -->
+            <div class="d-flex align-items-center">
+                <a class="d-md-none me-3 text-dark" data-bs-toggle="offcanvas" href="#menuMobile" role="button">
+                    <i class="fa-solid fa-bars" style="font-size: 20px;"></i>
+                </a>
+                <div class="social-icons d-none d-md-block">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+                    <a href="#"><i class="fa-brands fa-vimeo-v"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <h1 class="logo-text">Salehub</h1>
+                <div class="logo-subtext">ELITE FASHION STORE</div>
+            </div>
+
+            <div class="user-icons d-flex align-items-center">
+                <a href="#" class="d-none d-sm-block"><i class="fa-solid fa-magnifying-glass"
+                        style="font-size:16px;"></i></a>
+                <a href="#" class="d-none d-sm-block"><i class="fa-regular fa-user" style="font-size:16px;"></i></a>
+                <a href="#">
+                    <i class="fa-solid fa-bag-shopping" style="font-size:16px;"></i>
+                    <span class="cart-badge">0</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Menu Desktop -->
+        <div class="d-none d-md-flex justify-content-between align-items-center">
+            <div class="nav-links">
+                <a href="#">HOME</a>
+                <a href="#">PAGES</a>
+                <a href="#">WOMEN</a>
+                <a href="#">MEN</a>
+                <a href="#">BLOG</a>
+            </div>
+            <div class="nav-links nav-right">
+                <a href="#">CONTACT US</a>
+                <a href="#">ABOUT US</a>
+                <a href="#">SERVICES</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MENU TRƯỢT (OFFCANVAS) CHO MOBILE -->
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="menuMobile">
+        <div class="offcanvas-header border-bottom">
+            <h5 class="offcanvas-title logo-text text-dark" style="font-size: 24px;">Salehub</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div class="d-flex flex-column gap-3 nav-links m-0">
+                <a href="#">HOME</a>
+                <a href="#">PAGES</a>
+                <a href="#">WOMEN</a>
+                <a href="#">MEN</a>
+                <a href="#">BLOG</a>
+                <hr>
+                <a href="#">CONTACT US</a>
+                <a href="#">ABOUT US</a>
+                <a href="#">SERVICES</a>
+            </div>
+        </div>
+    </div>
+
+    <section class="container-fluid p-0">
+        <div class="row g-0">
+            <div class="col-md-4">
+                <div class="banner-wrap">
+                    <img src="public/images/1.jpg" alt="T-Shirt">
+                    <div class="banner-overlay">
+                        <h5>CROPPED GRAPHIC T-SHIRT</h5>
+                        <button class="btn-custom">BUY NOW</button>
+                    </div>
+                </div>
+                <div class="policy-box">
+                    <h6>30 DAYS RETURN</h6>
+                    <p>Simply return it within 30 days for an exchange.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="banner-wrap">
+                    <img src="public/images/2.jpg" alt="Sweater">
+                    <div class="banner-overlay">
+                        <h5>RAGLAN SWEATER</h5>
+                        <button class="btn-custom">BUY NOW</button>
+                    </div>
+                </div>
+                <div class="policy-box">
+                    <h6>FREE US DELIVERY</h6>
+                    <p>On orders over $200!</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="banner-wrap">
+                    <img src="public/images/3.jpg" alt="Hoodie">
+                    <div class="banner-overlay">
+                        <h5>SLEEVE HOODIE</h5>
+                        <button class="btn-custom">BUY NOW</button>
+                    </div>
+                </div>
+                <div class="policy-box">
+                    <h6>SUPPORT 24/7</h6>
+                    <p>Contact us 24 hours a day, 7 days a week</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="backpack-section">
+        <div class="container-fluid px-5">
+            <div class="row align-items-center text-center">
+                <div class="col-6">
+                    <img src="public/images/4.jpg" class="img-fluid backpack-img" alt="Backpack Her">
+                </div>
+                <div class="col-6">
+                    <img src="public/images/5.jpg" class="img-fluid backpack-img" alt="Backpack Him">
+                </div>
+            </div>
+        </div>
+        <div class="backpack-center-text">
+            <h2>BACKPACKS FOR BACK TO SCHOOL</h2>
+            <p>Now in New Colors</p>
+        </div>
+        <div class="backpack-buttons">
+            <button class="btn-custom" style="padding: 14px 45px;">FOR HER</button>
+            <button class="btn-custom" style="padding: 14px 45px;">FOR HIM</button>
+        </div>
+    </section>
+
+    <section class="container my-5 position-relative">
+        <h3 class="section-title">GOTTA HAVE IT</h3>
+        <div class="tabs">
+            <a href="#" class="active">New Arrivals</a>
+            <a href="#">Best Sellers</a>
+            <a href="#">On Sale</a>
+        </div>
+
+        <div class="nav-arrow left d-none d-md-flex"><i class="fa-solid fa-chevron-left"></i></div>
+        <div class="nav-arrow right d-none d-md-flex"><i class="fa-solid fa-chevron-right"></i></div>
+
+        <div class="row g-4 px-4">
+            <div class="col-md-4">
+                <div class="product-card">
+                    <img src="public/images/6.jpg" class="main-img" alt="Product">
+                    <h6>High collar quilted jacket</h6>
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i>
+                    </div>
+                    <div class="price">$132.00</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="product-card">
+                    <img src="public/images/7.jpg" class="main-img" alt="Product">
+                    <h6>Blended wool coat</h6>
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i><i
+                            class="fa-regular fa-star"></i><i class="fa-regular fa-star"></i><i
+                            class="fa-regular fa-star"></i>
+                    </div>
+                    <div class="price">$156.00</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="product-card">
+                    <img src="public/images/8.jpg" class="main-img" alt="Product">
+                    <h6>Eco Aware organic cotton top</h6>
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-regular fa-star"></i>
+                    </div>
+                    <div class="price">$39.00</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="denim-section">
+        <div class="lop-phu-trang"></div>
+        <div class="denim-content px-3">
+            <h2>DENIM COLLECTION</h2>
+            <p>Discover SaleHub denim collection, with mom fit, skinny, high-rise, baggy styles. Shop<br>our must-have
+                jeans in a wide range of washes, colors, cut & styles.</p>
+            <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
+                <button class="btn-custom py-3 px-4">SHOP BEST SERLLERS</button>
+                <button class="btn-custom py-3 px-4">SHOP NEW ARRIVALS</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="container my-5">
+        <h3 class="section-title">SUMMER TRENDING</h3>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="product-card">
+                    <img src="public/images/10.jpg" class="main-img summer-grid" alt="Summer">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6>Eco aware long sleeve blouse</h6>
+                            <div class="stars">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star-half-stroke"></i>
+                            </div>
+                            <div class="price">$47.00</div>
+                        </div>
+                        <div class="color-swatch-group">
+                            <img src="public/images/10.jpg" class="color-swatch" alt="c1">
+                            <img src="public/images/t1 (2).jpg" class="color-swatch" alt="c2">
+                            <img src="public/images/t2.jpg" class="color-swatch" alt="c3">
+                            <img src="public/images/t3.jpg" class="color-swatch" alt="c4">
+                            <img src="public/images/t4.jpg" class="color-swatch" alt="c4">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="product-card">
+                    <img src="public/images/8.jpg" class="main-img summer-grid" alt="Summer">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6>Eco Aware organic cotton top</h6>
+                            <div class="stars">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star-half-stroke"></i>
+                            </div>
+                            <div class="price">$39.00</div>
+                        </div>
+                        <div class="color-swatch-group">
+                            <img src="public/images/10.jpg"
+                                class="color-swatch" alt="c1">
+                            <img src="public/images/5.jpg"
+                                class="color-swatch" alt="c2">
+                            <img src="public/images/3.jpg"
+                                class="color-swatch" alt="c3">
+                            <img src="public/images/11.jpg"
+                                class="color-swatch" alt="c4">
+                            <img src="public/images/4.jpg"
+                                class="color-swatch" alt="c5">
+                            <img src="public/images/13.png" 
+                                class="color-swatch" alt="c4">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="product-card">
+                    <img src="public/images/11.jpg" class="main-img summer-grid" alt="Summer">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6>Oversized jacket with denim panels</h6>
+                            <div class="stars">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star"></i>
+                            </div>
+                            <div class="price">$33.00</div>
+                        </div>
+                        <div class="color-swatch-group">
+                            <img src="public/images/1.jpg"
+                                class="color-swatch" alt="c1">
+                            <img src="public/images/2.jpg"
+                                class="color-swatch" alt="c2">
+                            <img src="public/images/6.jpg"
+                                class="color-swatch" alt="c3">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="product-card">
+                    <img src="public/images/6.jpg" class="main-img summer-grid" alt="Summer">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6>High collar quilted jacket</h6>
+                            <div class="stars">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star"></i>
+                            </div>
+                            <div class="price">$132.00</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="friends-text container">
+        <h3 class="section-title" style="margin-top: 40px; margin-bottom: 20px;">LET'S BE FRIENDS</h3>
+        <p>Follow us: @salehub</p>
+        <p>Share your style: #salehubstyle</p>
+        <p>Share your pup's style: #salehub</p>
+        <span class="small-italic text-muted">We obsessively watch those hashtags - share a pic and you might be
+            featured :)</span>
+    </section>
+    <div class="insta-row">
+        <img src="public/images/12.png" alt="Insta">
+        <img src="public/images/14.png" alt="Insta">
+        <img src="public/images/13.png" alt="Insta">
+        <img src="public/images/15.png" alt="Insta">
+    </div>
+
+    <footer>
+        <div class="row text-center text-md-start">
+            <div class="col-lg-4 pe-lg-5 mb-5 mb-lg-0">
+                <h6 class="footer-title">NEWSLETTER</h6>
+                <p>Receive our weekly newsletter. For dietary content, fashion insider<br>and the best offers.</p>
+                <div class="newsletter-form justify-content-center justify-content-md-start">
+                    <input type="email" placeholder="Email address">
+                    <button>Join</button>
+                </div>
+
+                <p class="mt-4 mb-1">We're available by phone <strong>+123-456-789</strong></p>
+                <p class="mb-1">info@example.com</p>
+                <p class="mb-4">Monday till Friday 10 to 6 EST</p>
+
+                <h6 class="footer-title mb-3" style="font-size: 11px;">GET MORE RESERVED ON:</h6>
+                <div class="social-icons d-flex justify-content-center justify-content-md-start"
+                    style="font-size: 14px;">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+                    <a href="#"><i class="fa-brands fa-vimeo-v"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <div class="row">
+                    <div class="col-6 col-sm-6 mb-5">
+                        <h6 class="footer-title">ABOUT US</h6>
+                        <ul>
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Contact us</a></li>
+                            <li><a href="#">Factories</a></li>
+                            <li><a href="#">Careers</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-6 col-sm-6 mb-5">
+                        <h6 class="footer-title">MY ACCOUNT</h6>
+                        <ul>
+                            <li><a href="#">Login</a></li>
+                            <li><a href="#">Register</a></li>
+                            <li><a href="#">My Wishlist</a></li>
+                            <li><a href="#">Check Out</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-6 col-sm-6">
+                        <h6 class="footer-title">ORDERS AND RETURNS</h6>
+                        <ul>
+                            <li><a href="#">Help and advice</a></li>
+                            <li><a href="#">Shippintg & Returns</a></li>
+                            <li><a href="#">Terms and conditions</a></li>
+                            <li><a href="#">Refund Policy</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-6 col-sm-6">
+                        <h6 class="footer-title">OUR PRODUCT</h6>
+                        <ul>
+                            <li><a href="#">Best Sellers</a></li>
+                            <li><a href="#">New Arrivals</a></li>
+                            <li><a href="#">For Him</a></li>
+                            <li><a href="#">For her</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-bar">
+            <div>Copyright © 2021 Vinovathemes.</div>
+
+            <!-- Chỉ dùng 1 thẻ img duy nhất gọi file ảnh đã ghép -->
+            <div class="payment-icons d-flex align-items-center justify-content-center">
+                <img src="public/images/paypal_415b5ae4-daaf-4b21-9943-accf6f6bdb42_240x.png" alt="Payment Methods"
+                    style="height: 30px; object-fit: contain;">
+            </div>
+
+            <div class="d-flex align-items-center justify-content-center">
+                Choose Currency :
+                <span class="currency-box">USD <i class="fa-solid fa-chevron-down ms-2"
+                        style="font-size: 9px;"></i></span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
